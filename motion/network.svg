@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 450" fill="none">
+  <defs>
+    <radialGradient id="light">
+      <stop stop-color="#f0ffff"/>
+      <stop offset=".18" stop-color="#93fbff" stop-opacity=".93"/>
+      <stop offset=".38" stop-color="#43dbea" stop-opacity=".36"/>
+      <stop offset="1" stop-color="#41d9ff" stop-opacity="0"/>
+    </radialGradient>
+    <circle id="hub" r="11" fill="url(#light)"/>
+    <path id="flow" pathLength="1000" d="M-10 265 96 312 178 226 311 289 412 231 588 324 726 293 836 355 989 269 1102 297 1205 207 1314 246 1450 138"/>
+    <path id="branch" pathLength="1000" d="M-10 412 96 312 215 364 311 289 441 374 588 324 706 416 836 355 945 413 1102 297 1246 367 1314 246 1450 321"/>
+  </defs>
+  <g stroke="#87e8ff" stroke-width="1.1" opacity=".42">
+    <use href="#flow"/><use href="#branch"/>
+    <path d="M0 144 96 312 61 450 M0 144 178 226 215 364 296 452M178 226 276 139 311 289 412 231 441 374 505 450M276 139 412 231 539 188 588 324M726 293 706 416 M989 269 945 413 M1102 297 1111 160 1205 207 1246 367 1440 421M1111 160 1263 80 1205 207 M1314 246 1391 54 1440 95"/>
+  </g>
+  <g stroke="#b1ffff" stroke-linecap="round" stroke-width="1.9" opacity=".94">
+    <use href="#flow" stroke-dasharray="12 488">
+      <animate attributeName="stroke-dashoffset" from="500" to="0" dur="8s" repeatCount="indefinite"/>
+    </use>
+    <use href="#branch" stroke-dasharray="7 493">
+      <animate attributeName="stroke-dashoffset" from="0" to="500" dur="12s" repeatCount="indefinite"/>
+    </use>
+  </g>
+  <g>
+    <use href="#hub" x="96" y="312"/><use href="#hub" x="178" y="226"/>
+    <use href="#hub" x="311" y="289"/><use href="#hub" x="412" y="231"/>
+    <use href="#hub" x="588" y="324"/><use href="#hub" x="836" y="355"/>
+    <use href="#hub" x="989" y="269"/><use href="#hub" x="1102" y="297"/>
+    <use href="#hub" x="1205" y="207"/><use href="#hub" x="1314" y="246"/>
+    <use href="#hub" x="1246" y="367"/><use href="#hub" x="441" y="374"/>
+    <animate attributeName="opacity" values=".55;1;.55" dur="5.5s" repeatCount="indefinite"/>
+  </g>
+  <g fill="#a5eeff">
+    <path fill="none" stroke="#b9f7ff" stroke-width="3.6" stroke-linecap="round" stroke-dasharray=".1 74" d="M0 390 61 209 312 401 418 315 635 395 701 218 972 371 1135 278 1240 403 1440 202"/>
+    <circle cx="48" cy="133" r="2"/><circle cx="256" cy="196" r="2.3"/><circle cx="356" cy="256" r="1.6"/>
+    <circle cx="485" cy="162" r="1.7"/><circle cx="696" cy="180" r="2.2"/><circle cx="901" cy="244" r="2"/>
+    <circle cx="1080" cy="132" r="1.8"/><circle cx="1269" cy="167" r="2.3"/><circle cx="1386" cy="97" r="1.6"/>
+    <animateTransform attributeName="transform" type="translate" values="-18 30;14 -28;-18 30" dur="23s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values=".37;.9;.37" dur="7s" repeatCount="indefinite"/>
+  </g>
+</svg>
