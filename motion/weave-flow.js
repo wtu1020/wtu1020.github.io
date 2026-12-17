@@ -79,6 +79,58 @@
         ctx.stroke();
       }
     }
+    // Work in the artwork's coordinate system, including when object-fit crops the sides.
+    const sensors = [[1286,206],[1257,384],[1280,530],[1252,680],[1494,267],[1548,411],[1651,510]];
+    const pointer = {x:0,y:0,active:false};
+    function track(e) {
+      if (e.pointerType !== 'mouse' || reduce.matches || !scale) return;
+      const bounds = canvas.getBoundingClientRect();
+      pointer.x = (e.clientX-bounds.left-left)/scale;
+      pointer.y = (e.clientY-bounds.top-top)/scale;
+      pointer.active = true;
+    }
+    function leave() { pointer.active = false; }
+    hero.addEventListener('pointermove',track,{passive:true});
+    hero.addEventListener('pointerleave',leave);
+    function telemetry(t) {
+      sensors.forEach(([x,y],i)=>{
+        const near = pointer.active ? Math.max(0,1-Math.hypot(x-pointer.x,y-pointer.y)/240) : 0;
+        const phase = ((t+5-i*.35)%5)/5;
+        const pulse = Math.max(0,1-phase*3);
+        spark(x,y,18+12*near+14*pulse,.45+near*.25+pulse*.3);
+        ctx.strokeStyle='rgba(116,238,255,'+(.27+near*.45)+')';
+        ctx.lineWidth=1.2;
+        ctx.beginPath();
+        ctx.arc(x,y,10+near*5,0,TAU);
+        ctx.stroke();
+        if(pulse>0){
+          ctx.strokeStyle='rgba(122,239,255,'+pulse*.68+')';
+          ctx.beginPath();
+          ctx.arc(x,y,12+phase*100,0,TAU);
+          ctx.stroke();
+        }
+      });
+    }
+    function fibres(t) {
+      // A fan of fine light paths continues the weave from the sleeve.
+      const count=small.matches ? 6 : 13;
+      for(let i=0;i<count;i++){
+        const z=i/(count-1);
+        const offset=Math.sin(t*.55+z*3)*34;
+        const end=225+z*465+offset;
+        const y1=360+z*165+offset, y2=650-z*330-offset;
+        ctx.strokeStyle=i%3===0?'#8a89ff66':'#4abbff55';
+        ctx.lineWidth=i%3===0?1.5:.85;
+        ctx.beginPath();
+        ctx.moveTo(1555,405);
+        ctx.bezierCurveTo(1720,y1,1810,y2,1990,end);
+        ctx.stroke();
+        if(i%2)continue;
+        const u=(t*.19+z*1.7)%1,v=1-u;
+        const point=(a,b,c,d)=>v*v*v*a+3*v*v*u*b+3*v*u*u*c+u*u*u*d;
+        spark(point(1555,1720,1810,1990),point(405,y1,y2,end),10,.82);
+      }
+    }
     function draw(t) {
       ctx.setTransform(ratio,0,0,ratio,0,0);
       ctx.clearRect(0,0,width,height);
@@ -88,6 +140,7 @@
       ctx.scale(scale,scale);
       ctx.clip(outside,'evenodd');
       spark(1370,395,695,.28+.07*Math.sin(t*.7));
+      fibres(t);
       // Tilted trajectories curve behind the garment, never across the text.
       ctx.save();
       ctx.translate(1340,430);
@@ -124,6 +177,7 @@
       ctx.translate(left,top);
       ctx.scale(scale,scale);
       ctx.clip(outline);
+      if(pointer.active) spark(pointer.x,pointer.y,220,.14);
       // A narrow travelling band reveals the knit texture without moving the image.
       const y=(t*120)%1220-180;
       const band=ctx.createLinearGradient(0,y-92,0,y+30);
@@ -145,6 +199,7 @@
           spark(a.x+(b.x-a.x)*f,a.y+(b.y-a.y)*f,k===0?22:7,(1-k/27)*intensity*.84);
         }
       });
+      telemetry(t);
       ctx.restore();
     }
     function tick(now){
@@ -171,6 +226,8 @@
     return () => {
       visible=false;
       update();
+      hero.removeEventListener('pointermove',track);
+      hero.removeEventListener('pointerleave',leave);
       view.disconnect();
       resize.disconnect();
       reduce.removeEventListener('change',update);

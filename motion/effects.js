@@ -40,3 +40,25 @@
     if (reduce.matches) for (const animation of active) animation.cancel();
   });
 })();
+
+// Only the narrow card rim responds to the pointer, leaving photos and video untouched.
+(() => {
+  const enabled = matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
+  let frame = 0;
+  function move(event) {
+    const card = event.target.closest('.moduleCard,.listingItem');
+    if (!card || event.pointerType !== 'mouse') return;
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--glint-x', (event.clientX-rect.left)+'px');
+      card.style.setProperty('--glint-y', (event.clientY-rect.top)+'px');
+    });
+  }
+  function update() {
+    if (enabled.matches) document.addEventListener('pointermove', move, {passive:true});
+    else document.removeEventListener('pointermove',move);
+  }
+  enabled.addEventListener('change',update);
+  update();
+})();
